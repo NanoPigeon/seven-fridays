@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Семь пятниц · культурные события</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ffb800;
+            --accent-dark: #e0a000;
+            --accent-light: #fff4d6;
+            --purple: #6c4cff;
+            --text: #1a1a1a;
+            --text-muted: #5a5a5a;
+            --bg: #fdfcf9;
+            --bg-alt: #ffffff;
+            --border: #ece8e1;
+            --radius: 20px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, .06);
+            --shadow-hover: 0 18px 40px rgba(0, 0, 0, .1);
+            --container: 1200px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.55;
+            color: var(--text);
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+
+        img,
+        svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        p {
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .section {
+            padding: 56px 0;
+        }
+
+        .section__title {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .section__subtitle {
+            color: var(--text-muted);
+            font-size: clamp(.95rem, 2.5vw, 1.1rem);
+            margin-bottom: 32px;
+            max-width: 560px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .95rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background .2s, color .2s, border-color .2s, transform .15s, box-shadow .2s;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--purple);
+            outline-offset: 2px;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn--small {
+            padding: 8px 16px;
+            font-size: .85rem;
+        }
+
+        .btn--large {
+            padding: 14px 28px;
+            font-size: 1rem;
+        }
+
+        .btn--primary {
+            background: var(--accent);
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .btn--primary:hover {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+            box-shadow: 0 6px 20px rgba(255, 184, 0, .35);
+        }
+
+        .btn--accent {
+            background: var(--purple);
+            color: #fff;
+            border-color: var(--purple);
+        }
+
+        .btn--accent:hover {
+            background: #5638e0;
+            border-color: #5638e0;
+        }
+
+        .btn--outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--text);
+        }
+
+        .btn--outline:hover {
+            background: var(--text);
+            color: #fff;
+        }
+
+        /* HEADER */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(253, 252, 249, .92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 64px;
+            gap: 12px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: 800;
+            transform: rotate(-6deg);
+            box-shadow: 0 4px 0 var(--accent-dark);
+        }
+
+        .logo__text {
+            font-weight: 700;
+        }
+
+        .nav-toggle {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .nav-toggle-label {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .nav-toggle-label span,
+        .nav-toggle-label span::before,
+        .nav-toggle-label span::after {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: var(--text);
+            border-radius: 2px;
+            content: '';
+            transition: transform .2s, opacity .2s;
+        }
+
+        .nav-toggle-label span {
+            position: relative;
+        }
+
+        .nav-toggle-label span::before {
+            position: absolute;
+            top: -6px;
+        }
+
+        .nav-toggle-label span::after {
+            position: absolute;
+            top: 6px;
+        }
+
+        .nav {
+            position: fixed;
+            inset: 64px 0 auto 0;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            transform: translateY(-120%);
+            transition: transform .25s ease;
+            padding: 8px 16px 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-toggle:checked~.nav {
+            transform: translateY(0);
+        }
+
+        .nav-toggle:checked~.nav-toggle-label span {
+            background: transparent;
+        }
+
+        .nav-toggle:checked~.nav-toggle-label span::before {
+            transform: rotate(45deg) translate(4px, 4px);
+        }
+
+        .nav-toggle:checked~.nav-toggle-label span::after {
+            transform: rotate(-45deg) translate(4px, -4px);
+        }
+
+        .nav__list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav__link {
+            display: block;
+            padding: 12px 8px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: background .2s, color .2s;
+        }
+
+        .nav__link:hover,
+        .nav__link:focus-visible {
+            background: var(--accent-light);
+            color: var(--text);
+            outline: none;
+        }
+
+        .nav__item--cta {
+            margin-top: 8px;
+        }
+
+        .nav__item--cta .btn {
+            width: 100%;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 40px 0 48px;
+            background:
+                radial-gradient(600px 300px at 85% 10%, rgba(255, 184, 0, .25), transparent 60%),
+                radial-gradient(500px 300px at 10% 90%, rgba(108, 76, 255, .12), transparent 60%);
+        }
+
+        .hero__inner {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .hero__title {
+            font-size: clamp(2rem, 7vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .hero__subtitle {
+            color: var(--text-muted);
+            font-size: clamp(1rem, 2.8vw, 1.2rem);
+            max-width: 560px;
+            margin-bottom: 28px;
+        }
+
+        .hero__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero__graphic {
+            position: relative;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .hero__calendar {
+            width: 100%;
+            max-width: 360px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px;
+            transform: rotate(2deg);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+            font-size: .72rem;
+            color: var(--text-muted);
+        }
+
+        .calendar-grid span {
+            padding: 4px 0;
+            border-radius: 6px;
+        }
+
+        .calendar-grid .friday {
+            background: var(--accent);
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .hero__sticker {
+            position: absolute;
+            font-size: 1.6rem;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 8px 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero__sticker--1 {
+            top: 4%;
+            left: 8%;
+            transform: rotate(-10deg);
+        }
+
+        .hero__sticker--2 {
+            top: 12%;
+            right: 6%;
+            transform: rotate(8deg);
+        }
+
+        .hero__sticker--3 {
+            bottom: 8%;
+            left: 12%;
+            transform: rotate(5deg);
+        }
+
+        /* АФИША */
+        .afisha {
+            background: var(--bg-alt);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .event-card {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .event-card__date {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            padding: 12px 16px;
+            background: var(--accent-light);
+            border-bottom: 1px dashed rgba(0, 0, 0, .1);
+            font-weight: 700;
+        }
+
+        .event-card__day {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .event-card__month {
+            text-transform: lowercase;
+            font-size: .85rem;
+            color: var(--text-muted);
+        }
+
+        .event-card__weekday {
+            margin-left: auto;
+            background: var(--accent);
+            color: var(--text);
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .event-card__content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .event-card__tag {
+            align-self: flex-start;
+            font-size: .72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .03em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--accent-light);
+            color: var(--text);
+        }
+
+        .event-card__tag--concert {
+            background: #ffe0b3;
+        }
+
+        .event-card__tag--exhibition {
+            background: #e6dcff;
+        }
+
+        .event-card__tag--theatre {
+            background: #ffd6e0;
+        }
+
+        .event-card__tag--lecture {
+            background: #d6f0ff;
+        }
+
+        .event-card__tag--festival {
+            background: #d6ffe0;
+        }
+
+        .event-card__title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .event-card__place {
+            font-size: .85rem;
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        .event-card__desc {
+            font-size: .9rem;
+            color: var(--text-muted);
+            flex: 1;
+        }
+
+        .event-card__link {
+            margin-top: 10px;
+            font-weight: 600;
+            font-size: .9rem;
+            color: var(--text);
+            border-bottom: 2px solid var(--accent);
+            align-self: flex-start;
+            transition: color .2s, border-color .2s;
+        }
+
+        .event-card__link:hover {
+            color: var(--purple);
+            border-color: var(--purple);
+        }
+
+        /* О ПРОЕКТЕ */
+        .steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .step {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .step:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .step__num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--purple);
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 12px;
+            transform: rotate(-4deg);
+        }
+
+        .step__title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .step__text {
+            font-size: .9rem;
+            color: var(--text-muted);
+        }
+
+        /* ОРГАНИЗАТОРАМ */
+        .organizers {
+            background: linear-gradient(135deg, #fff 0%, var(--accent-light) 100%);
+        }
+
+        .organizers__card {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .organizers__desc {
+            color: var(--text-muted);
+            margin: 12px 0 16px;
+            max-width: 480px;
+        }
+
+        .organizers__list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: .95rem;
+        }
+
+        .organizers__btn {
+            align-self: flex-start;
+        }
+
+        .organizers__icon {
+            font-size: 4rem;
+            text-align: center;
+            line-height: 1;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #1a1a1a;
+            color: #f5f5f5;
+            padding: 40px 0 28px;
+        }
+
+        .footer__inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        .footer__logo .logo__text {
+            color: #fff;
+        }
+
+        .footer__copy {
+            margin-top: 12px;
+            font-size: .85rem;
+            color: #b5b5b5;
+        }
+
+        .footer__heading {
+            font-size: .95rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .footer__nav,
+        .footer__social {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: .9rem;
+        }
+
+        .footer__nav a,
+        .footer__social a,
+        .footer__contact a {
+            color: #cfcfcf;
+            transition: color .2s;
+        }
+
+        .footer__nav a:hover,
+        .footer__social a:hover,
+        .footer__contact a:hover {
+            color: var(--accent);
+        }
+
+        .footer__contact {
+            font-size: .9rem;
+            margin-bottom: 6px;
+        }
+
+        /* МЕДИАЗАПРОСЫ */
+        @media (min-width: 600px) {
+            .section {
+                padding: 72px 0;
+            }
+
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer__inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero__inner {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .hero__content {
+                flex: 1 1 55%;
+            }
+
+            .hero__graphic {
+                flex: 1 1 45%;
+            }
+
+            .organizers__card {
+                flex-direction: row;
+                align-items: center;
+                padding: 36px 32px;
+            }
+
+            .organizers__text {
+                flex: 1;
+            }
+
+            .organizers__icon {
+                flex: 0 0 auto;
+                font-size: 6rem;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .header__inner {
+                min-height: 72px;
+            }
+
+            .nav-toggle-label {
+                display: none;
+            }
+
+            .nav {
+                position: static;
+                transform: none;
+                box-shadow: none;
+                border: none;
+                background: transparent;
+                padding: 0;
+                width: auto;
+            }
+
+            .nav__list {
+                flex-direction: row;
+                align-items: center;
+                gap: 4px;
+            }
+
+            .nav__link {
+                padding: 8px 12px;
+            }
+
+            .nav__item--cta {
+                margin-top: 0;
+                margin-left: 8px;
+            }
+
+            .nav__item--cta .btn {
+                width: auto;
+            }
+
+            .events-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+
+            .steps {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .footer__inner {
+                grid-template-columns: 2fr 1fr 1fr 1.2fr;
+                gap: 32px;
+            }
+
+            .hero {
+                padding: 64px 0 72px;
+            }
+
+            .hero__title {
+                font-size: clamp(2.6rem, 5vw, 3.8rem);
+            }
+
+            .hero__graphic {
+                min-height: 340px;
+            }
+
+            .hero__calendar {
+                max-width: 420px;
+                padding: 18px;
+            }
+
+            .calendar-grid {
+                font-size: .85rem;
+                gap: 6px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .section {
+                padding: 88px 0;
+            }
+
+            .hero__inner {
+                gap: 48px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo" aria-label="Семь пятниц — на главную">
+                <span class="logo__icon">7</span>
+                <span class="logo__text">пятниц</span>
+            </a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Открыть меню">
+                <span></span>
+            </label>
+
+            <nav class="nav" aria-label="Основная навигация">
+                <ul class="nav__list">
+                    <li><a href="#afisha" class="nav__link">Афиша</a></li>
+                    <li><a href="#about" class="nav__link">О проекте</a></li>
+                    <li><a href="#organizers" class="nav__link">Организаторам</a></li>
+                    <li><a href="#contacts" class="nav__link">Контакты</a></li>
+                    <li class="nav__item--cta">
+                        <a href="#organizers" class="btn btn--small btn--accent">Добавить событие</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <h1 class="hero__title">Твоя пятница —<br> когда захочешь</h1>
+                    <p class="hero__subtitle">Семь пятниц на неделе — это не миф. Планируй культурный отдых каждый день:
+                        концерты, выставки, спектакли и лекции в одном месте.</p>
+                    <div class="hero__actions">
+                        <a href="#afisha" class="btn btn--primary btn--large">Смотреть афишу</a>
+                        <a href="#organizers" class="btn btn--outline btn--large">Я организатор</a>
+                    </div>
+                </div>
+                <div class="hero__graphic" aria-hidden="true">
+                    <div class="hero__sticker hero__sticker--1">🎉</div>
+                    <div class="hero__sticker hero__sticker--2">🎭</div>
+                    <div class="hero__sticker hero__sticker--3">🎵</div>
+                    <div class="hero__calendar">
+                        <div class="calendar-grid">
+                            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span
+                                class="friday">Пт</span><span>Сб</span><span>Вс</span>
+                            <span>1</span><span>2</span><span>3</span><span>4</span><span
+                                class="friday">5</span><span>6</span><span>7</span>
+                            <span>8</span><span>9</span><span>10</span><span>11</span><span
+                                class="friday">12</span><span>13</span><span>14</span>
+                            <span>15</span><span>16</span><span>17</span><span>18</span><span
+                                class="friday">19</span><span>20</span><span>21</span>
+                            <span>22</span><span>23</span><span>24</span><span>25</span><span
+                                class="friday">26</span><span>27</span><span>28</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="afisha" class="section afisha">
+            <div class="container">
+                <h2 class="section__title">Ближайшие события</h2>
+                <p class="section__subtitle">Выбирай, куда пойти — хоть сегодня, хоть в следующую пятницу</p>
+
+                <div class="events-grid">
+                    <article class="event-card">
+                        <div class="event-card__date">
+                            <span class="event-card__day">15</span>
+                            <span class="event-card__month">мар</span>
+                            <span class="event-card__weekday">пт</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__tag event-card__tag--concert">Концерт</span>
+                            <h3 class="event-card__title">Ночная симфония</h3>
+                            <p class="event-card__place">Московская филармония</p>
+                            <p class="event-card__desc">Шедевры классики при свечах. Вивальди, Моцарт, Чайковский.</p>
+                            <a href="#" class="event-card__link">Подробнее →</a>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-card__date">
+                            <span class="event-card__day">18</span>
+                            <span class="event-card__month">мар</span>
+                            <span class="event-card__weekday">пт</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__tag event-card__tag--exhibition">Выставка</span>
+                            <h3 class="event-card__title">Искусство света</h3>
+                            <p class="event-card__place">Центр современного искусства</p>
+                            <p class="event-card__desc">Иммерсивная выставка цифровых художников. Погружение в цвет.</p>
+                            <a href="#" class="event-card__link">Подробнее →</a>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-card__date">
+                            <span class="event-card__day">22</span>
+                            <span class="event-card__month">мар</span>
+                            <span class="event-card__weekday">пт</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__tag event-card__tag--theatre">Спектакль</span>
+                            <h3 class="event-card__title">Гамлет. Ремейк</h3>
+                            <p class="event-card__place">Театр «Современник»</p>
+                            <p class="event-card__desc">Классика в неоновых декорациях. Режиссёр — А. Иванов.</p>
+                            <a href="#" class="event-card__link">Подробнее →</a>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-card__date">
+                            <span class="event-card__day">25</span>
+                            <span class="event-card__month">мар</span>
+                            <span class="event-card__weekday">пт</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__tag event-card__tag--lecture">Лекция</span>
+                            <h3 class="event-card__title">Культура в эпоху TikTok</h3>
+                            <p class="event-card__place">Лекторий «Прямая речь»</p>
+                            <p class="event-card__desc">Как короткие видео меняют искусство и восприятие. Спикер — Д.
+                                Петров.</p>
+                            <a href="#" class="event-card__link">Подробнее →</a>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-card__date">
+                            <span class="event-card__day">29</span>
+                            <span class="event-card__month">мар</span>
+                            <span class="event-card__weekday">пт</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__tag event-card__tag--festival">Фестиваль</span>
+                            <h3 class="event-card__title">Весенний джаз</h3>
+                            <p class="event-card__place">Парк Горького</p>
+                            <p class="event-card__desc">Три дня живой музыки, фуд-корт и маркет винила. Вход свободный.
+                            </p>
+                            <a href="#" class="event-card__link">Подробнее →</a>
+                        </div>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-card__date">
+                            <span class="event-card__day">5</span>
+                            <span class="event-card__month">апр</span>
+                            <span class="event-card__weekday">пт</span>
+                        </div>
+                        <div class="event-card__content">
+                            <span class="event-card__tag event-card__tag--concert">Концерт</span>
+                            <h3 class="event-card__title">Инди-вибрации</h3>
+                            <p class="event-card__place">Клуб «16 тонн»</p>
+                            <p class="event-card__desc">Лучшие инди-группы города. Специальный гость — «Мумий Тролль».
+                            </p>
+                            <a href="#" class="event-card__link">Подробнее →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about">
+            <div class="container">
+                <h2 class="section__title">Как это работает</h2>
+                <p class="section__subtitle">«Семь пятниц» — агрегатор, который избавляет от скуки и долгих поисков</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step__num">1</div>
+                        <h3 class="step__title">Выбираете событие</h3>
+                        <p class="step__text">Смотрите афишу, фильтруйте по категориям и датам. Всё в одном месте.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step__num">2</div>
+                        <h3 class="step__title">Планируете вечер</h3>
+                        <p class="step__text">Сохраняйте интересные мероприятия и приглашайте друзей.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step__num">3</div>
+                        <h3 class="step__title">Посещаете</h3>
+                        <p class="step__text">Получайте удовольствие от культуры без лишних усилий.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step__num">4</div>
+                        <h3 class="step__title">Делитесь впечатлениями</h3>
+                        <p class="step__text">Рассказывайте о событиях в соцсетях и вдохновляйте других.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="organizers" class="section organizers">
+            <div class="container">
+                <div class="organizers__card">
+                    <div class="organizers__text">
+                        <h2 class="section__title">Вы организатор?</h2>
+                        <p class="organizers__desc">Добавьте своё мероприятие на «Семь пятниц» и расскажите о нём
+                            тысячам активных горожан. Это бесплатно и просто.</p>
+                        <ul class="organizers__list">
+                            <li>✅ Бесплатное размещение</li>
+                            <li>✅ Удобная форма добавления</li>
+                            <li>✅ Модерация в течение 24 часов</li>
+                        </ul>
+                        <a href="#" class="btn btn--primary btn--large organizers__btn">Добавить событие</a>
+                    </div>
+                    <div class="organizers__icon" aria-hidden="true">📅✨</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacts" class="footer">
+        <div class="container footer__inner">
+            <div class="footer__col">
+                <a href="#" class="logo footer__logo">
+                    <span class="logo__icon">7</span>
+                    <span class="logo__text">пятниц</span>
+                </a>
+                <p class="footer__copy">© 2025 «Семь пятниц».<br>Культурный отдых каждый день.</p>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Навигация</h4>
+                <ul class="footer__nav">
+                    <li><a href="#afisha">Афиша</a></li>
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#organizers">Организаторам</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Соцсети</h4>
+                <ul class="footer__social">
+                    <li><a href="#">VK</a></li>
+                    <li><a href="#">TG</a></li>
+                    <li><a href="#">YT</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col">
+                <h4 class="footer__heading">Контакты</h4>
+                <p class="footer__contact"><a href="mailto:hello@7fridays.ru">hello@7fridays.ru</a></p>
+                <p class="footer__contact"><a href="tel:+79990000000">+7 (999) 000-00-00</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
