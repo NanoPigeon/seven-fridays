@@ -7,7 +7,7 @@
 
     <!--
         Сайт «Семь пятниц». Код разделён по ответственности (SRP / SOLID):
-        • index.3.html — структура и содержимое страницы;
+        • index.html — структура и содержимое страницы;
         • style.css    — оформление;
         • script.js    — поведение (меню).
         DRY: общие стили вынесены в один style.css, не дублируются.
@@ -200,10 +200,12 @@
             <line x1="3" y1="10" x2="21" y2="10" />
         </symbol>
         <symbol id="icon-star" viewBox="0 0 24 24">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </symbol>
         <symbol id="icon-heart" viewBox="0 0 24 24">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
         </symbol>
     </svg>
 
@@ -228,7 +230,8 @@
                 <a href="#about">О проекте</a>
                 <a href="#organizers">Организаторам</a>
                 <a href="#contacts">Контакты</a>
-                <a href="#organizers" class="button button--small">Добавить событие <span aria-hidden="true">↗</span></a>
+                <a href="#organizers" class="button button--small">Добавить событие <span
+                        aria-hidden="true">↗</span></a>
             </nav>
 
         </div>
@@ -316,10 +319,20 @@
                     <p>Неважно, какой сегодня день.<br>Главное — что интересного вокруг.</p>
                 </div>
 
+                <div class="events__filter" role="group" aria-label="Фильтр событий по типу">
+                    <button type="button" class="filter-button is-active" data-filter="all">Все события</button>
+                    <button type="button" class="filter-button" data-filter="concert">Концерты</button>
+                    <button type="button" class="filter-button" data-filter="art">Выставки</button>
+                    <button type="button" class="filter-button" data-filter="theatre">Театр</button>
+                    <button type="button" class="filter-button" data-filter="lecture">Лекции</button>
+                    <button type="button" class="filter-button" data-filter="festival">Фестивали</button>
+                    <button type="button" class="filter-button" data-filter="cinema">Кино</button>
+                </div>
+
                 <div class="events__grid">
 
                     <!-- Карточка 1 -->
-                    <article class="event-card">
+                    <article class="event-card" data-category="concert">
                         <div class="event-card__image">
                             <img class="event-card__photo" src="музыка.jpg" alt="Вечер живой музыки" loading="lazy">
                             <span class="event-card__overlay" aria-hidden="true"></span>
@@ -331,7 +344,9 @@
                         <div class="event-card__content">
                             <h3>Вечер живой музыки</h3>
                             <p class="event-place">
-                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-pin"></use>
+                                </svg>
                                 Клуб «Атмосфера»
                             </p>
                             <p>Любимые исполнители, живой звук и атмосфера настоящего музыкального вечера.</p>
@@ -340,7 +355,7 @@
                     </article>
 
                     <!-- Карточка 2 -->
-                    <article class="event-card">
+                    <article class="event-card" data-category="art">
                         <div class="event-card__image">
                             <img class="event-card__photo" src="галерея.jpg" alt="Искусство вне рамок" loading="lazy">
                             <span class="event-card__overlay" aria-hidden="true"></span>
@@ -352,7 +367,9 @@
                         <div class="event-card__content">
                             <h3>Искусство вне рамок</h3>
                             <p class="event-place">
-                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-pin"></use>
+                                </svg>
                                 Галерея современного искусства
                             </p>
                             <p>Работы молодых художников, необычные формы и новые взгляды на привычное.</p>
@@ -361,7 +378,7 @@
                     </article>
 
                     <!-- Карточка 3 -->
-                    <article class="event-card">
+                    <article class="event-card" data-category="theatre">
                         <div class="event-card__image">
                             <img class="event-card__photo" src="театральная%20сцена.jpg" alt="Истории на сцене"
                                 loading="lazy">
@@ -374,7 +391,9 @@
                         <div class="event-card__content">
                             <h3>Истории на сцене</h3>
                             <p class="event-place">
-                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-pin"></use>
+                                </svg>
                                 Театр на Невском
                             </p>
                             <p>Современная постановка о людях, чувствах и неожиданных поворотах жизни.</p>
@@ -383,7 +402,7 @@
                     </article>
 
                     <!-- Карточка 4 -->
-                    <article class="event-card">
+                    <article class="event-card" data-category="lecture">
                         <div class="event-card__image">
                             <img class="event-card__photo" src="искусство.jpg" alt="Искусство понимать искусство"
                                 loading="lazy">
@@ -396,7 +415,9 @@
                         <div class="event-card__content">
                             <h3>Искусство понимать искусство</h3>
                             <p class="event-place">
-                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-pin"></use>
+                                </svg>
                                 Пространство «Лекторий»
                             </p>
                             <p>Узнаём, как смотреть на искусство и находить интересное в деталях.</p>
@@ -405,7 +426,7 @@
                     </article>
 
                     <!-- Карточка 5 -->
-                    <article class="event-card">
+                    <article class="event-card" data-category="festival">
                         <div class="event-card__image">
                             <img class="event-card__photo" src="ярмарка.jpg" alt="Зимний городской фестиваль"
                                 loading="lazy">
@@ -418,7 +439,9 @@
                         <div class="event-card__content">
                             <h3>Зимний городской фестиваль</h3>
                             <p class="event-place">
-                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-pin"></use>
+                                </svg>
                                 Центральная площадь
                             </p>
                             <p>Музыка, локальные бренды, уютные пространства и праздничное настроение.</p>
@@ -427,7 +450,7 @@
                     </article>
 
                     <!-- Карточка 6 -->
-                    <article class="event-card">
+                    <article class="event-card" data-category="cinema">
                         <div class="event-card__image">
                             <img class="event-card__photo" src="кино.jpg" alt="Кино под звёздами" loading="lazy">
                             <span class="event-card__overlay" aria-hidden="true"></span>
@@ -439,7 +462,9 @@
                         <div class="event-card__content">
                             <h3>Кино под звёздами</h3>
                             <p class="event-place">
-                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-pin"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false">
+                                    <use href="#icon-pin"></use>
+                                </svg>
                                 Арт-пространство «Кадр»
                             </p>
                             <p>Камерный кинопоказ, необычные фильмы и обсуждение после сеанса.</p>
@@ -450,7 +475,8 @@
                 </div>
 
                 <div class="events__more">
-                    <a href="#events" class="button button--dark">Смотреть все события <span aria-hidden="true">↗</span></a>
+                    <a href="#events" class="button button--dark">Смотреть все события <span
+                            aria-hidden="true">↗</span></a>
                 </div>
 
             </div>
@@ -475,7 +501,9 @@
                     <article class="step">
                         <span class="step__number">01</span>
                         <div class="step__icon">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg>
+                            <svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-search"></use>
+                            </svg>
                         </div>
                         <h3>Находишь</h3>
                         <p>Выбираешь событие по душе среди десятков интересных предложений.</p>
@@ -484,7 +512,9 @@
                     <article class="step">
                         <span class="step__number">02</span>
                         <div class="step__icon">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg>
+                            <svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-calendar"></use>
+                            </svg>
                         </div>
                         <h3>Планируешь</h3>
                         <p>Добавляешь событие в свои планы и зовёшь друзей.</p>
@@ -493,7 +523,9 @@
                     <article class="step">
                         <span class="step__number">03</span>
                         <div class="step__icon">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                            <svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-star"></use>
+                            </svg>
                         </div>
                         <h3>Впечатляешься</h3>
                         <p>Открываешь новые места, знакомишься с людьми и получаешь эмоции.</p>
@@ -502,7 +534,9 @@
                     <article class="step">
                         <span class="step__number">04</span>
                         <div class="step__icon">
-                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-heart"></use></svg>
+                            <svg class="icon" aria-hidden="true" focusable="false">
+                                <use href="#icon-heart"></use>
+                            </svg>
                         </div>
                         <h3>Повторяешь</h3>
                         <p>Потому что интересная жизнь не должна ждать выходных.</p>
@@ -569,7 +603,8 @@
                             <textarea name="description" rows="4" placeholder="Расскажите о событии"></textarea>
                         </label>
 
-                        <button type="submit" class="button button--dark">Отправить заявку <span aria-hidden="true">↗</span></button>
+                        <button type="submit" class="button button--dark">Отправить заявку <span
+                                aria-hidden="true">↗</span></button>
                     </form>
 
                 </div>
@@ -584,9 +619,14 @@
                     <h2 id="contacts-title">Давай дружить?</h2>
                     <p>Есть вопросы, предложения или интересное событие? Напиши нам!</p>
                 </div>
-                <a href="mailto:hello@sevenfridays.ru" class="contacts__email">
-                    hello@sevenfridays.ru <span aria-hidden="true">↗</span>
-                </a>
+                <div class="contacts__list">
+                    <a href="mailto:hello@sevenfridays.ru" class="contacts__email">
+                        hello@sevenfridays.ru <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="tel:+70000000000" class="contacts__email">
+                        +7 (000) 000-00-00 <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -610,8 +650,10 @@
                 </nav>
 
                 <div class="footer__socials">
-                    <a href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK <span aria-hidden="true">↗</span></a>
-                    <a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+                    <a href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK <span
+                            aria-hidden="true">↗</span></a>
+                    <a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram <span
+                            aria-hidden="true">↗</span></a>
                 </div>
             </div>
 
@@ -619,6 +661,8 @@
                 <span>© 2026 Семь пятниц. Все права защищены.</span>
                 <span>Не жди пятницу. Создавай её сам ✳</span>
             </div>
+
+            <p class="footer__note">Сайт создан в учебных целях и носит демонстрационный характер.</p>
 
         </div>
     </footer>

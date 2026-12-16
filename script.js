@@ -44,3 +44,26 @@
         }
     });
 })();
+
+// Фильтр (сортировка) событий по типу
+(function () {
+    var buttons = document.querySelectorAll('.filter-button');
+    var cards = document.querySelectorAll('.event-card');
+
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var filter = button.getAttribute('data-filter');
+
+            buttons.forEach(function (b) {
+                b.classList.toggle('is-active', b === button);
+            });
+
+            cards.forEach(function (card) {
+                var match = filter === 'all' || card.getAttribute('data-category') === filter;
+                card.hidden = !match;
+            });
+        });
+    });
+})();
